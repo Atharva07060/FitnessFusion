@@ -26,6 +26,8 @@ The active Supabase project is `FitnessFusion` (`umstyubibqvxwnwwompt`). Its sch
 
 The separate `admin.html` dashboard still uses the Flask API and its configured database. To run it locally, configure `backend/.env` from `.env.example`, install `backend/requirements.txt`, apply Flask migrations, create the admin login, and run Flask on port 5000. The admin backend has not yet been moved to Supabase Auth or the new Supabase tables.
 
+The public website also has a read-only **Admin access** panel in the bottom-right corner for Supabase enquiries and bookings. It uses Supabase Auth email/password sign-in. The database only returns these records to authenticated users whose server-managed `app_metadata.role` is `admin`; the website does not contain an admin password or service-role key. Create the single admin user in Supabase Authentication, then grant that user the `admin` app metadata role from a trusted server-side/admin workflow. Do not use editable `user_metadata` for this role.
+
 ## Deploying the public site
 
 Vercel serves the static site from the repository root using `vercel.json`. Enquiries and class requests go straight to Supabase. Configure the Vercel project root as `./` if it is currently set to a subfolder.

@@ -35,6 +35,7 @@ alter table public.class_bookings enable row level security;
 revoke all on table public.enquiries, public.class_bookings from public, anon, authenticated;
 grant usage on schema public to anon;
 grant insert on table public.enquiries, public.class_bookings to anon;
+grant select on table public.enquiries, public.class_bookings to authenticated;
 
 create policy "Visitors may submit valid enquiries"
   on public.enquiries for insert to anon
@@ -54,6 +55,15 @@ create policy "Visitors may submit pending class requests"
     and char_length(btrim(class_name)) between 2 and 120
     and char_length(btrim(session_time)) between 3 and 120
   );
+
+-- Only users with a server-managed admin app_metadata claim can read private submissions.
+create policy "Admins can view enquiries"
+  on public.enquiries for select to authenticated
+  using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
+
+create policy "Admins can view class bookings"
+  on public.class_bookings for select to authenticated
+  using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 -- Atomically save a class reservation in both the booking queue and the Enquiries view.
 create or replace function public.submit_class_booking(

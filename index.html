@@ -6,7 +6,7 @@
   <title>AS FITNESS FUSION — Find your stronger</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico"><link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/favicon.png"><link rel="stylesheet" href="styles.css?v=bmi-controls-3"><script src="supabase-config.js" defer></script><script src="script.js?v=bmi-controls-3" defer></script>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico"><link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/favicon.png"><link rel="stylesheet" href="styles.css?v=bmi-controls-3"><link rel="stylesheet" href="admin-panel.css"><script src="supabase-config.js" defer></script><script src="script.js?v=bmi-controls-3" defer></script><script src="admin-panel.js" defer></script>
 </head>
 <body>
   <div class="announcement"><span>AKOLA, YOUR NEXT CHAPTER STARTS HERE</span><a href="#membership">Explore membership <b>↗</b></a></div>
@@ -68,6 +68,25 @@
       <div class="booking-actions"><button class="button booking-cancel" type="button">Cancel</button><button class="button button-lime booking-submit" type="submit">Send request <span>↗</span></button></div>
       <small>Your request will be sent to the AS Fitness Fusion team for confirmation.</small>
     </form>
+  </dialog>
+  <button id="admin-launcher" type="button" aria-haspopup="dialog" aria-controls="admin-dialog">Admin access <span aria-hidden="true">↗</span></button>
+  <dialog id="admin-dialog" aria-labelledby="admin-title">
+    <div class="admin-panel-head"><div><p class="admin-kicker">AS FITNESS FUSION · STAFF</p><h2 id="admin-title">Admin access</h2></div><button id="admin-close" class="admin-close" type="button" aria-label="Close admin panel">×</button></div>
+    <section id="admin-login-view">
+      <p class="admin-intro">Sign in with the administrator account to view private enquiries and class bookings.</p>
+      <form id="admin-login-form" class="admin-login-form">
+        <label>Email address<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button id="admin-login-submit" type="submit">Sign in securely <span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="admin-login-message" class="admin-message" role="status" aria-live="polite"></p>
+    </section>
+    <section id="admin-dashboard-view" hidden>
+      <div class="admin-dashboard-head"><p id="admin-welcome" class="admin-intro"></p><div class="admin-actions"><button id="admin-refresh" class="admin-secondary" type="button">Refresh</button><button id="admin-signout" class="admin-secondary" type="button">Sign out</button></div></div>
+      <div class="admin-tabs" role="tablist" aria-label="Enquiry and booking records"><button type="button" role="tab" aria-selected="true" data-admin-tab="enquiries">Enquiries <span id="enquiries-count">0</span></button><button type="button" role="tab" aria-selected="false" data-admin-tab="bookings">Bookings <span id="bookings-count">0</span></button></div>
+      <p id="admin-record-message" class="admin-message" role="status" aria-live="polite"></p>
+      <div class="admin-records-wrap"><table class="admin-records"><thead id="admin-record-head"></thead><tbody id="admin-record-body"></tbody></table></div>
+    </section>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body></html>
