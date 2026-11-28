@@ -20,7 +20,7 @@ python -m http.server 8000
 
 Open `http://localhost:8000`. The contact form saves to Supabase table `enquiries`; class reservations save to `class_bookings` as pending requests. The public site does not need the Flask server for these two forms.
 
-The active Supabase project is `Fitness Webpage` (`skrumaemgwrmbvhcxnki`). Its schema is already set up. The publishable key in `supabase-config.js` is intended for browser use; never put a Supabase secret/service-role key there. Public access is restricted by the RLS policies in `supabase/schema.sql`.
+The active Supabase project is `FitnessFusion` (`umstyubibqvxwnwwompt`). Its schema is set up in `supabase/schema.sql`. The key in `supabase-config.js` is a browser-safe publishable key; never put a Supabase secret/service-role key there. Public access is restricted by the RLS policies in `supabase/schema.sql`.
 
 ## Admin dashboard
 
