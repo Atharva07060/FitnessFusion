@@ -1,0 +1,5 @@
+project_id = "umstyubibqvxwnwwompt"
+
+[auth]
+site_url = "https://fitnessfusion-tau.vercel.app"
+additional_redirect_urls = ["https://fitnessfusion-tau.vercel.app"]
