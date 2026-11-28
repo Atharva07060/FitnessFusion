@@ -64,7 +64,7 @@ create or replace function public.submit_class_booking(
 )
 returns void
 language plpgsql
-security definer
+security invoker
 set search_path = ''
 as $$
 begin
